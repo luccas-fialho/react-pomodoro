@@ -4,6 +4,7 @@ import './styles/global.css';
 import { Container } from './components/Container';
 import { Heading } from './components/Heading';
 import { Logo } from './components/Logo';
+import { Menu } from './components/Menu';
 
 export const App = () => {
   return (
@@ -12,7 +13,7 @@ export const App = () => {
         <Logo />
       </Container>
       <Container>
-        <Heading>Menu</Heading>
+        <Menu />
       </Container>
       <Container>
         <Heading>Form</Heading>

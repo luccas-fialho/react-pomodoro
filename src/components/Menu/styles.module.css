@@ -1,0 +1,28 @@
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+}
+
+.menuLink {
+  display: inline-flex;
+  flex-direction: column;
+  text-decoration: none;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--primary);
+  color: var(--text-over-primary);
+  padding: 1rem;
+  border-radius: 0.8rem;
+}
+
+.menuLink:hover {
+  filter: brightness(0.8);
+  transition: all 0.1s ease-in;
+}
+
+.menuLink svg {
+  height: 2.4rem;
+  width: 2.4rem;
+}
