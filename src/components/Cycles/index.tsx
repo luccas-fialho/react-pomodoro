@@ -1,6 +1,6 @@
 import styles from './style.module.css';
 
-const Cycles = () => {
+export const Cycles = () => {
   return (
     <div className={styles.cycles}>
       <span>Cycles:</span>
@@ -17,5 +17,3 @@ const Cycles = () => {
     </div>
   );
 };
-
-export default Cycles;
