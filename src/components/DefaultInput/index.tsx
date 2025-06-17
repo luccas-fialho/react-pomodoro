@@ -2,14 +2,14 @@ import styles from './styles.module.css';
 
 interface DefaultInputProps extends React.ComponentProps<'input'> {
   id: string;
-  label: string;
+  labelText: string;
 }
 
-export const DefaultInput = ({ id, label, type, ...rest }: DefaultInputProps) => {
+export const DefaultInput = ({ id, labelText, type, ...rest }: DefaultInputProps) => {
   return (
     <>
-      <label htmlFor={id}>{label}</label>
-      <input type={type} className={styles.input} placeholder='Type something...' {...rest} />
+      <label htmlFor={id}>{labelText}</label>
+      <input type={type} className={styles.input} {...rest} />
     </>
   );
 };

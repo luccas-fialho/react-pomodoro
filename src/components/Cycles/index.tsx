@@ -1,0 +1,21 @@
+import styles from './style.module.css';
+
+const Cycles = () => {
+  return (
+    <div className={styles.cycles}>
+      <span>Cycles:</span>
+      <div className={styles.cyclesDots}>
+        <span className={`${styles.cyclesDot} ${styles.workTime}`}></span>
+        <span className={`${styles.cyclesDot} ${styles.shortBreakTime}`}></span>
+        <span className={`${styles.cyclesDot} ${styles.workTime}`}></span>
+        <span className={`${styles.cyclesDot} ${styles.shortBreakTime}`}></span>
+        <span className={`${styles.cyclesDot} ${styles.workTime}`}></span>
+        <span className={`${styles.cyclesDot} ${styles.shortBreakTime}`}></span>
+        <span className={`${styles.cyclesDot} ${styles.workTime}`}></span>
+        <span className={`${styles.cyclesDot} ${styles.longBreakTime}`}></span>
+      </div>
+    </div>
+  );
+};
+
+export default Cycles;

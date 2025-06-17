@@ -7,6 +7,7 @@ import { Logo } from './components/Logo';
 import { Menu } from './components/Menu';
 import { CountDown } from './components/CountDown';
 import { DefaultInput } from './components/DefaultInput';
+import Cycles from './components/Cycles';
 
 export const App = () => {
   return (
@@ -23,7 +24,13 @@ export const App = () => {
       <Container>
         <form action='' className='form'>
           <div className='formRow'>
-            <DefaultInput id='meuInput' type='text' label='task' />
+            <DefaultInput id='meuInput' type='text' labelText='task' placeholder='Type something...' />
+          </div>
+          <div className='formRow'>
+            <p>Lorem ipsum dolor sit amet.</p>
+          </div>
+          <div className='formRow'>
+            <Cycles />
           </div>
         </form>
       </Container>
