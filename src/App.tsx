@@ -2,7 +2,6 @@ import './styles/theme.css';
 import './styles/global.css';
 
 import { Container } from './components/Container';
-import { Heading } from './components/Heading';
 import { Logo } from './components/Logo';
 import { Menu } from './components/Menu';
 import { CountDown } from './components/CountDown';
@@ -11,6 +10,7 @@ import { Cycles } from './components/Cycles';
 import { DefaultButton } from './components/DefaultButton';
 
 import { PlayCircleIcon, StopCircleIcon } from 'lucide-react';
+import { Footer } from './components/Footer';
 
 export const App = () => {
   return (
@@ -46,7 +46,7 @@ export const App = () => {
         </form>
       </Container>
       <Container>
-        <Heading>Footer</Heading>
+        <Footer />
       </Container>
     </>
   );
