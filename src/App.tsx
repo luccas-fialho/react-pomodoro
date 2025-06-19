@@ -36,11 +36,8 @@ export const App = () => {
             <Cycles />
           </div>
           <div className='formRow'>
-            <DefaultButton color='green'>
+            <DefaultButton>
               <PlayCircleIcon />
-            </DefaultButton>
-            <DefaultButton color='red'>
-              <StopCircleIcon />
             </DefaultButton>
           </div>
         </form>
