@@ -20,16 +20,22 @@ export const Menu = () => {
 
   return (
     <div className={styles.menu}>
-      <a href='#' className={styles.menuLink}>
+      <a href='#' className={styles.menuLink} aria-label='Go to homepage' title='Go to homepage'>
         <TimerIcon />
       </a>
-      <a href='#' className={styles.menuLink}>
+      <a href='#' className={styles.menuLink} aria-label='Go to history page' title='Go to history page'>
         <HistoryIcon />
       </a>
-      <a href='#' className={styles.menuLink}>
+      <a href='#' className={styles.menuLink} aria-label='Go to settings' title='Go to settings'>
         <SettingsIcon />
       </a>
-      <a href='#' className={styles.menuLink} onClick={toggleTheme}>
+      <a
+        href='#'
+        className={styles.menuLink}
+        onClick={toggleTheme}
+        aria-label='Toggle page theme'
+        title='Toggle page theme'
+      >
         {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
       </a>
     </div>
