@@ -1,14 +1,20 @@
-import { PlayCircleIcon } from 'lucide-react';
+// Components
+import { PlayCircleIcon, StopCircleIcon } from 'lucide-react';
 import { Cycles } from '../Cycles';
 import { DefaultButton } from '../DefaultButton';
 import { DefaultInput } from '../DefaultInput';
 
-import styles from './styles.module.css';
+// Hooks
 import { useRef } from 'react';
-import type { TaskModel } from '../../models/TaskModel';
-import { useTaskContext } from '../../contexts/TaskContext/useTaskContext';
+
+// Utils
 import { getNextCycle } from '../../utils/getNextCycle';
 import { getNextCycleType } from '../../utils/getNextCycleType';
+import { formatSecondsToMinutes } from '../../utils/formatSecondsToMinutes';
+
+import type { TaskModel } from '../../models/TaskModel';
+import { useTaskContext } from '../../contexts/TaskContext/useTaskContext';
+import styles from './styles.module.css';
 
 export const MainForm = () => {
   const taskNameInput = useRef<HTMLInputElement>(null);
@@ -37,7 +43,7 @@ export const MainForm = () => {
       startDate: Date.now(),
       completeDate: null,
       interruptDate: null,
-      duration: 1,
+      duration: state.config[nextCycleType],
       type: nextCycleType,
     };
 
@@ -50,8 +56,25 @@ export const MainForm = () => {
         activeTask: newTask,
         currentCycle: nextCycle,
         secondsRemaining,
-        formattedSecondsRemaining: '00:00',
+        formattedSecondsRemaining: formatSecondsToMinutes(secondsRemaining),
         tasks: [...prevState.tasks, newTask],
+      };
+    });
+  };
+
+  const handleInterruptTask = () => {
+    setState(prevState => {
+      return {
+        ...prevState,
+        activeTask: null,
+        secondsRemaining: 0,
+        formattedSecondsRemaining: '00:00',
+        tasks: prevState.tasks.map(task => {
+          if (prevState.activeTask && prevState.activeTask.id === task.id) {
+            return { ...task, interruptDate: Date.now() };
+          }
+          return task;
+        }),
       };
     });
   };
@@ -59,18 +82,41 @@ export const MainForm = () => {
   return (
     <form onSubmit={handleCreateNewTask} className={styles.form}>
       <div className={styles.formRow}>
-        <DefaultInput id='meuInput' type='text' labelText='task' placeholder='Type something...' ref={taskNameInput} />
+        <DefaultInput
+          id='meuInput'
+          type='text'
+          labelText='task'
+          placeholder='Type something...'
+          ref={taskNameInput}
+          disabled={!!state.activeTask}
+        />
       </div>
       <div className={styles.formRow}>
-        <p>Lorem ipsum dolor sit amet.</p>
+        <p>The cycle have 25 minutes.</p>
       </div>
+      {state.currentCycle > 0 && (
+        <div className={styles.formRow}>
+          <Cycles />
+        </div>
+      )}
       <div className={styles.formRow}>
-        <Cycles />
-      </div>
-      <div className={styles.formRow}>
-        <DefaultButton>
-          <PlayCircleIcon />
-        </DefaultButton>
+        {!state.activeTask && (
+          <DefaultButton aria-label='Start new task' title='Start new task' key='este e submit'>
+            <PlayCircleIcon />
+          </DefaultButton>
+        )}
+
+        {state.activeTask && (
+          <DefaultButton
+            color='red'
+            type='button'
+            aria-label='Interrupt task'
+            title='Interrupt task'
+            onClick={handleInterruptTask}
+          >
+            <StopCircleIcon />
+          </DefaultButton>
+        )}
       </div>
     </form>
   );
