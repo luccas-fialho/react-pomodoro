@@ -92,7 +92,7 @@ export const MainForm = () => {
         />
       </div>
       <div className={styles.formRow}>
-        <p>The cycle have 25 minutes.</p>
+        <p>The cycle have {state.config.workTime} minutes.</p>
       </div>
       {state.currentCycle > 0 && (
         <div className={styles.formRow}>
