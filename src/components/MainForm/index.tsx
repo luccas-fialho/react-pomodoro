@@ -15,6 +15,7 @@ import { useTaskContext } from '../../contexts/TaskContext/useTaskContext';
 import { TaskActionTypes } from '../../contexts/TaskContext/taskActions';
 import type { TaskModel } from '../../models/TaskModel';
 import styles from './styles.module.css';
+import Tips from '../Tips';
 
 export const MainForm = () => {
   const taskNameInput = useRef<HTMLInputElement>(null);
@@ -65,7 +66,7 @@ export const MainForm = () => {
         />
       </div>
       <div className={styles.formRow}>
-        <p>The cycle have {state.config.workTime} minutes.</p>
+        <Tips nextCycleType={nextCycleType} />
       </div>
       {state.currentCycle > 0 && (
         <div className={styles.formRow}>
