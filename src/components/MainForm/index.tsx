@@ -13,6 +13,7 @@ import { getNextCycleType } from '../../utils/getNextCycleType';
 
 import { useTaskContext } from '../../contexts/TaskContext/useTaskContext';
 import { TaskActionTypes } from '../../contexts/TaskContext/taskActions';
+import { showMessage } from '../../adapters/showMessage';
 import type { TaskModel } from '../../models/TaskModel';
 import styles from './styles.module.css';
 import Tips from '../Tips';
@@ -26,13 +27,14 @@ export const MainForm = () => {
 
   const handleCreateNewTask = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    showMessage.dismiss();
 
     if (!taskNameInput.current) return;
 
     const taskName = taskNameInput.current.value.trim();
 
     if (!taskName) {
-      alert('Task must have a name!');
+      showMessage.warn('Task must have a name!');
       return;
     }
 
@@ -45,11 +47,12 @@ export const MainForm = () => {
       duration: state.config[nextCycleType],
       type: nextCycleType,
     };
-
     dispatch({ type: TaskActionTypes.START_TASK, payload: newTask });
   };
 
   const handleInterruptTask = () => {
+    showMessage.dismiss();
+    showMessage.error('Task interrupted!');
     dispatch({ type: TaskActionTypes.INTERRUPT_TASK });
   };
 
@@ -75,7 +78,7 @@ export const MainForm = () => {
       )}
       <div className={styles.formRow}>
         {!state.activeTask && (
-          <DefaultButton aria-label='Start new task' title='Start new task' key='este e submit'>
+          <DefaultButton aria-label='Start new task' title='Start new task' key='start_task'>
             <PlayCircleIcon />
           </DefaultButton>
         )}
