@@ -59,7 +59,7 @@ export const MainForm = () => {
         <DefaultInput
           id='meuInput'
           type='text'
-          labelText='task'
+          labelText='Task'
           placeholder='Type something...'
           ref={taskNameInput}
           disabled={!!state.activeTask}

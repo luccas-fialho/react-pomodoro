@@ -17,8 +17,6 @@ export const TaskContextProvider = ({ children }: TaskContextProviderProps) => {
   worker.onmessage(e => {
     const countDownSeconds = e.data;
 
-    console.log(countDownSeconds);
-
     if (countDownSeconds <= 0) {
       dispatch({ type: TaskActionTypes.COMPLETE_TASK });
       worker.terminate();
