@@ -25,6 +25,8 @@ export const MainForm = () => {
   const nextCycle = getNextCycle(state.currentCycle);
   const nextCycleType = getNextCycleType(nextCycle);
 
+  const lastTask = state.tasks[state.tasks.length - 1]?.name || '';
+
   const handleCreateNewTask = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     showMessage.dismiss();
@@ -66,6 +68,7 @@ export const MainForm = () => {
           placeholder='Type something...'
           ref={taskNameInput}
           disabled={!!state.activeTask}
+          defaultValue={lastTask}
         />
       </div>
       <div className={styles.formRow}>
