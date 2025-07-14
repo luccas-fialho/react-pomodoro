@@ -1,6 +1,7 @@
 import { Container } from '../../components/Container';
 import { GenericHtml } from '../../components/GenericHtml';
 import { Heading } from '../../components/Heading';
+import { RouterLink } from '../../components/RouterLink';
 import { MainTemplate } from '../../templates/MainTemplate';
 
 export function AboutPomodoro() {
@@ -46,7 +47,7 @@ export function AboutPomodoro() {
           <h3>⚙️ Time customization</h3>
           <p>
             You can set your focus time, short break, and long break however you like! Just head over to the{' '}
-            <a href='/settings'>settings page</a> and adjust the minutes as you prefer.
+            <RouterLink href='/settings'>settings page</RouterLink> and adjust the minutes as you prefer.
           </p>
 
           <h3>🔁 Sequentially organized cycles</h3>
@@ -84,8 +85,8 @@ export function AboutPomodoro() {
 
           <h3>📊 Automatic history</h3>
           <p>
-            All your completed tasks and cycles are saved in the <a href='/history'>history</a>, marked as completed or
-            interrupted. That way, you can track your progress over time.
+            All your completed tasks and cycles are saved in the <RouterLink href='/history'>history</RouterLink>,
+            marked as completed or interrupted. That way, you can track your progress over time.
           </p>
 
           <h2>Why use Chronos Pomodoro?</h2>
@@ -97,8 +98,8 @@ export function AboutPomodoro() {
           </ul>
 
           <p>
-            <strong>Ready to focus?</strong> Let’s go! <a href='/'>Return to the homepage</a> and start your Pomodoros!
-            🍅🚀
+            <strong>Ready to focus?</strong> Let’s go! <RouterLink href='/'>Return to the homepage</RouterLink> and
+            start your Pomodoros! 🍅🚀
           </p>
 
           <p>

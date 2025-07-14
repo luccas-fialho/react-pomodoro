@@ -2,6 +2,7 @@ import { HistoryIcon, MoonIcon, SettingsIcon, SunIcon, TimerIcon } from 'lucide-
 
 import styles from './styles.module.css';
 import { useEffect, useState } from 'react';
+import { RouterLink } from '../RouterLink';
 
 type AvailableThemes = 'dark' | 'light';
 
@@ -20,16 +21,21 @@ export const Menu = () => {
 
   return (
     <div className={styles.menu}>
-      <a href='#' className={styles.menuLink} aria-label='Go to homepage' title='Go to homepage'>
+      <RouterLink href='/' className={styles.menuLink} aria-label='Go to homepage' title='Go to homepage'>
         <TimerIcon />
-      </a>
-      <a href='#' className={styles.menuLink} aria-label='Go to history page' title='Go to history page'>
+      </RouterLink>
+      <RouterLink
+        href='/history'
+        className={styles.menuLink}
+        aria-label='Go to history page'
+        title='Go to history page'
+      >
         <HistoryIcon />
-      </a>
-      <a href='#' className={styles.menuLink} aria-label='Go to settings' title='Go to settings'>
+      </RouterLink>
+      <RouterLink href='settings' className={styles.menuLink} aria-label='Go to settings' title='Go to settings'>
         <SettingsIcon />
-      </a>
-      <a
+      </RouterLink>
+      <RouterLink
         href='#'
         className={styles.menuLink}
         onClick={toggleTheme}
@@ -37,7 +43,7 @@ export const Menu = () => {
         title='Toggle page theme'
       >
         {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-      </a>
+      </RouterLink>
     </div>
   );
 };

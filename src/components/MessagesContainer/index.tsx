@@ -4,7 +4,7 @@ interface MessagesContainerProps {
   children: React.ReactNode;
 }
 
-const MessagesContainer = ({ children }: MessagesContainerProps) => {
+export const MessagesContainer = ({ children }: MessagesContainerProps) => {
   return (
     <>
       {children}
@@ -24,5 +24,3 @@ const MessagesContainer = ({ children }: MessagesContainerProps) => {
     </>
   );
 };
-
-export default MessagesContainer;
