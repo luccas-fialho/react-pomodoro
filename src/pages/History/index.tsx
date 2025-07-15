@@ -6,9 +6,14 @@ import { MainTemplate } from '../../templates/MainTemplate';
 
 import styles from './styles.module.css';
 import { useTaskContext } from '../../contexts/TaskContext/useTaskContext';
+import { formatDate } from '../../utils/formatDate';
+import { getTaskStatus } from '../../utils/getTaskStatus';
+import { sortTasks } from '../../utils/sortTasks';
 
 export const History = () => {
   const { state } = useTaskContext();
+
+  const sortedArray = sortTasks({ tasks: state.tasks });
 
   return (
     <MainTemplate>
@@ -35,15 +40,23 @@ export const History = () => {
               </tr>
             </thead>
             <tbody>
-              {state.tasks.map(task => (
-                <tr key={task.id}>
-                  <td>{task.name}</td>
-                  <td>{task.duration}</td>
-                  <td>{new Date(task.startDate).toISOString()}</td>
-                  <td>{task.interruptDate}</td>
-                  <td>{task.type}</td>
-                </tr>
-              ))}
+              {sortedArray.map(task => {
+                const taskTypeDict = {
+                  workTime: 'Lock in',
+                  shortBreakTime: 'Short rest',
+                  longBreakTime: 'Long rest',
+                };
+
+                return (
+                  <tr key={task.id}>
+                    <td>{task.name}</td>
+                    <td>{task.duration}</td>
+                    <td>{formatDate(task.startDate)}</td>
+                    <td>{getTaskStatus(task, state.activeTask)}</td>
+                    <td>{taskTypeDict[task.type]}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
