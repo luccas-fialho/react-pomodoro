@@ -1,4 +1,4 @@
-import { TrashIcon } from 'lucide-react';
+import { ListFilterIcon, TrashIcon } from 'lucide-react';
 import { Container } from '../../components/Container';
 import { DefaultButton } from '../../components/DefaultButton';
 import { Heading } from '../../components/Heading';
@@ -8,12 +8,33 @@ import styles from './styles.module.css';
 import { useTaskContext } from '../../contexts/TaskContext/useTaskContext';
 import { formatDate } from '../../utils/formatDate';
 import { getTaskStatus } from '../../utils/getTaskStatus';
-import { sortTasks } from '../../utils/sortTasks';
+import { sortTasks, type SortTasksOptions } from '../../utils/sortTasks';
+import { useState } from 'react';
 
 export const History = () => {
   const { state } = useTaskContext();
 
-  const sortedArray = sortTasks({ tasks: state.tasks });
+  const [sortTaskOptions, setSortTaskOptions] = useState<SortTasksOptions>(() => {
+    return {
+      tasks: sortTasks({ tasks: state.tasks }),
+      field: 'startDate',
+      direction: 'desc',
+    };
+  });
+
+  const handleSortTask = ({ field }: Pick<SortTasksOptions, 'field'>) => {
+    const newDirection = sortTaskOptions.direction === 'desc' ? 'asc' : 'desc';
+
+    setSortTaskOptions({
+      tasks: sortTasks({
+        tasks: sortTaskOptions.tasks,
+        direction: newDirection,
+        field,
+      }),
+      direction: newDirection,
+      field,
+    });
+  };
 
   return (
     <MainTemplate>
@@ -32,15 +53,30 @@ export const History = () => {
           <table>
             <thead>
               <tr>
-                <th>Task</th>
-                <th>Duration</th>
-                <th>Date</th>
+                <th onClick={() => handleSortTask({ field: 'name' })} className={styles.tableThSort}>
+                  <div className={styles.thContent}>
+                    <span>Task</span>
+                    <ListFilterIcon />
+                  </div>
+                </th>
+                <th onClick={() => handleSortTask({ field: 'duration' })} className={styles.tableThSort}>
+                  <div className={styles.thContent}>
+                    <span>Duration</span>
+                    <ListFilterIcon />
+                  </div>
+                </th>
+                <th onClick={() => handleSortTask({ field: 'startDate' })} className={styles.tableThSort}>
+                  <div className={styles.thContent}>
+                    <span>Date</span>
+                    <ListFilterIcon />
+                  </div>
+                </th>
                 <th>Status</th>
                 <th>Type</th>
               </tr>
             </thead>
             <tbody>
-              {sortedArray.map(task => {
+              {sortTaskOptions.tasks.map(task => {
                 const taskTypeDict = {
                   workTime: 'Lock in',
                   shortBreakTime: 'Short rest',
