@@ -1,6 +1,7 @@
 import type { TaskStateModel } from '../../models/TaskStateModel';
 import { formatSecondsToMinutes } from '../../utils/formatSecondsToMinutes';
 import { getNextCycle } from '../../utils/getNextCycle';
+import { initialTaskState } from './inititalTaskState';
 import { TaskActionTypes, type TaskActionModel } from './taskActions';
 
 export const taskReducer = (state: TaskStateModel, action: TaskActionModel): TaskStateModel => {
@@ -33,7 +34,7 @@ export const taskReducer = (state: TaskStateModel, action: TaskActionModel): Tas
       };
     }
     case TaskActionTypes.RESET_STATE: {
-      return state;
+      return { ...initialTaskState };
     }
     case TaskActionTypes.COUNTDOWN: {
       return {
