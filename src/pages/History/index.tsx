@@ -10,10 +10,12 @@ import { formatDate } from '../../utils/formatDate';
 import { getTaskStatus } from '../../utils/getTaskStatus';
 import { sortTasks, type SortTasksOptions } from '../../utils/sortTasks';
 import { useEffect, useState } from 'react';
+import { showMessage } from '../../adapters/showMessage';
 import { TaskActionTypes } from '../../contexts/TaskContext/taskActions';
 
 export const History = () => {
   const { state, dispatch } = useTaskContext();
+  const [confirmClearHistory, setConfirmClearHistory] = useState(false);
 
   const hasTasks = state.tasks.length > 0;
 
@@ -24,6 +26,18 @@ export const History = () => {
       direction: 'desc',
     };
   });
+
+  useEffect(() => {
+    if (!confirmClearHistory) return;
+    setConfirmClearHistory(false);
+    dispatch({ type: TaskActionTypes.RESET_STATE });
+  }, [confirmClearHistory, dispatch]);
+
+  useEffect(() => {
+    return () => {
+      showMessage.dismiss();
+    };
+  }, []);
 
   const handleSortTask = ({ field }: Pick<SortTasksOptions, 'field'>) => {
     const newDirection = sortTaskOptions.direction === 'desc' ? 'asc' : 'desc';
@@ -40,8 +54,10 @@ export const History = () => {
   };
 
   const handleEraseTasks = () => {
-    if (!confirm('Are you sure?')) return;
-    dispatch({ type: TaskActionTypes.RESET_STATE });
+    showMessage.dismiss();
+    showMessage.confirm('Are you sure?', confirmation => {
+      setConfirmClearHistory(confirmation);
+    });
   };
 
   useEffect(() => {
@@ -60,16 +76,18 @@ export const History = () => {
       <Container>
         <Heading>
           <span>History</span>
-          <span className={styles.buttonContainer}>
-            <DefaultButton
-              color='red'
-              aria-label='Erase all task history'
-              title='Erase all task history'
-              onClick={handleEraseTasks}
-            >
-              <TrashIcon />
-            </DefaultButton>
-          </span>
+          {hasTasks && (
+            <span className={styles.buttonContainer}>
+              <DefaultButton
+                color='red'
+                aria-label='Erase all task history'
+                title='Erase all task history'
+                onClick={handleEraseTasks}
+              >
+                <TrashIcon />
+              </DefaultButton>
+            </span>
+          )}
         </Heading>
       </Container>
       <Container>
