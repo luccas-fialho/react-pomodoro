@@ -22,8 +22,6 @@ export function AboutPomodoro() {
             maintain full focus for a short period and ensure breaks to avoid mental fatigue.
           </p>
 
-          <img src='https://placehold.co/1920x1080' alt='' />
-
           <h2>How does the traditional Pomodoro work?</h2>
           <ul>
             <li>
