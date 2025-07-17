@@ -58,7 +58,6 @@ export const TaskContextProvider = ({ children }: TaskContextProviderProps) => {
   }, [worker, state]);
 
   useEffect(() => {
-    console.log('active task changed');
     if (state.activeTask && playBeepRef.current === null) playBeepRef.current = loadBeep();
     else playBeepRef.current = null;
   }, [state.activeTask]);
