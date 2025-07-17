@@ -32,7 +32,7 @@ export const Menu = () => {
       >
         <HistoryIcon />
       </RouterLink>
-      <RouterLink href='settings' className={styles.menuLink} aria-label='Go to settings' title='Go to settings'>
+      <RouterLink href='/settings' className={styles.menuLink} aria-label='Go to settings' title='Go to settings'>
         <SettingsIcon />
       </RouterLink>
       <RouterLink

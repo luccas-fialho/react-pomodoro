@@ -4,6 +4,7 @@ import { AboutPomodoro } from '../../pages/AboutPomodoro';
 import { NotFound } from '../../pages/NotFound';
 import { History } from '../../pages/History';
 import { useEffect } from 'react';
+import { Settings } from '../../pages/Settings';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -22,6 +23,7 @@ export const MainRouter = () => {
         <Route path='/' element={<Home />} />
         <Route path='/about-pomodoro' element={<AboutPomodoro />} />
         <Route path='/history' element={<History />} />
+        <Route path='/settings' element={<Settings />} />
         <Route path='*' element={<NotFound />} />
       </Routes>
       <ScrollToTop />
