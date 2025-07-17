@@ -6,7 +6,7 @@ import { DefaultInput } from '../../components/DefaultInput';
 import styles from './styles.module.css';
 import { SaveIcon } from 'lucide-react';
 import { DefaultButton } from '../../components/DefaultButton';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTaskContext } from '../../contexts/TaskContext/useTaskContext';
 import { showMessage } from '../../adapters/showMessage';
 import { TaskActionTypes } from '../../contexts/TaskContext/taskActions';
@@ -17,6 +17,10 @@ export const Settings = () => {
   const workTimeInput = useRef<HTMLInputElement>(null);
   const shortBreakTimeInput = useRef<HTMLInputElement>(null);
   const longBreakTimeInput = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    document.title = 'Settings - Chronos Pomodoro';
+  }, []);
 
   const handleSaveConfigs = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

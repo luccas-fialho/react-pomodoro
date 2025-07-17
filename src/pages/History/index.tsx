@@ -34,6 +34,7 @@ export const History = () => {
   }, [confirmClearHistory, dispatch]);
 
   useEffect(() => {
+    document.title = 'History - Chronos Pomodoro';
     return () => {
       showMessage.dismiss();
     };
