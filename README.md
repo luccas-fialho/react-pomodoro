@@ -1,54 +1,38 @@
-# React + TypeScript + Vite
+# 🍎 Chronos Pomodoro - React + TypeScript
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 🧾 Description
 
-Currently, two official plugins are available:
+Chronos Pomodoro is a productivity timer built with React and TypeScript, inspired by the **Pomodoro Technique**. It
+helps users stay focused and manage their time more effectively during work, study or any other session.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features
 
-## Expanding the ESLint configuration
+- 🌓 Dark and light themes
+- ⏲️ Timer with visual progress
+- 🔊 Sound alert when time is up
+- ⚙️ Customizable work and break intervals
+- 🔄 Runs in the background
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🧰 Tech Stack
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+- ⚛️ React
+- 🪝 React Hooks
+- 🔀 React Router
+- 🟦 TypeScript
+- 🎨 CSS Modules
+
+## 🛠️ Installation
+
+> Node.js **v20.9.0 or higher** is required.
+
+```bash
+git clone https://github.com/luccas-fialho/react-pomodoro.git
+cd react-pomodoro
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 👤 Author
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+Luccas Fialho dos Santos 📧 luccas.fialho@gmail.com 🐙 [GitHub](https://github.com/luccas-fialho) | 🔗
+[LinkedIn](https://www.linkedin.com/in/luccas-fialho)
